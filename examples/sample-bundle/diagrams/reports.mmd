@@ -1,0 +1,12 @@
+erDiagram
+    USERS ||--o{ REPORTS : owns
+    USERS {
+        INTEGER id PK
+        TEXT display_name
+    }
+    REPORTS {
+        INTEGER id PK
+        INTEGER owner_id FK
+        TEXT title
+        TEXT status
+    }

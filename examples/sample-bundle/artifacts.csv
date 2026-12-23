@@ -1,0 +1,2 @@
+id,kind,source_path,rendered_path,caption,context,evidence_ids
+D-001,diagram,diagrams/reports.mmd,,ERD fixture users dan reports; sumber belum dirender,BAB V; schema sintetis; bukan database produksi,E-002

@@ -1,0 +1,3 @@
+id,kind,source,locator,summary,observed_at
+E-001,code,app.py,ReportService.create/get/submit,"Fixture sintetis memeriksa judul, peran, kepemilikan, dan transisi status.",2026-11-17
+E-002,code,schema.sql,users dan reports,"Fixture sintetis memakai FK reports.owner_id ke users.id, NOT NULL dan CHECK.",2026-11-17

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Dokumentasi SPBE dari Proyek"
+  short_description: "Isi template SPBE dari kode, diagram, screenshot, dan UAT"
+  default_prompt: "Gunakan $generate-spbe-docs untuk membaca proyek ini, mengisi template SPBE 12 bab, membuat diagram dan bukti aplikasi, serta menanyakan informasi yang belum tersedia."
+policy:
+  allow_implicit_invocation: true

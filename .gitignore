@@ -1,0 +1,17 @@
+.DS_Store
+Thumbs.db
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+outputs/
+.private/
+.env
+.env.*
+!.env.example
+*.log
