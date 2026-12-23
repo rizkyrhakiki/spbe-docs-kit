@@ -40,7 +40,7 @@ Dokumen Pembangunan dan Pengembangan Aplikasi Sistem Pemerintahan Berbasis Elekt
 [TABEL]
 Diajukan Oleh, | Diperiksa Oleh, | Disetujui Oleh,
 [Jabatan] | [Jabatan] | [Jabatan]
- |  | 
+ |  |
 [Nama] / NIP.[.....] | [Nama] / NIP.[.....] | [Nama] / NIP.[.....]
 
 BAB I. PENDAHULUAN
@@ -150,17 +150,17 @@ Tabel Pemenuhan Persyaratan Umum
 [TABEL]
 No | Persyaratan | Status | Dokumen
 1 | Pendaftaran Aplikasi | Terpenuhi / Belum Terpenuhi | [Diisi dengan nama dokumen, bukti, atau referensi yang menunjukkan bahwa persyaratan telah dipenuhi. Bukti dapat berupa surat, sertifikat, laporan, hasil pengujian, tangkapan layar, dokumen teknis, tautan repository, berita acara, atau dokumen lain yang relevan. Jika persyaratan belum terpenuhi, tuliskan dokumen rencana atau tindak lanjut yang tersedia.]
-2 | Penyimpanan Kode Sumber dan Dokumentasi | Terpenuhi / Belum Terpenuhi | 
-3 | Akses Aplikasi Berbasis Web/Mobile | Terpenuhi / Belum Terpenuhi | 
-4 | Penggunaan Kode Sumber Terbuka | Terpenuhi / Belum Terpenuhi | 
-5 | Fitur Interoperabilitas | Terpenuhi / Belum Terpenuhi | 
-6 | Pemanfaatan Komputasi Awan | Terpenuhi / Belum Terpenuhi | 
-7 | Ketentuan Lisensi | Terpenuhi / Belum Terpenuhi | 
-8 | Pencatatan Sebagai Aset | Terpenuhi / Belum Terpenuhi | 
-9 | Kesesuaian Arsitektur SPBE | Terpenuhi / Belum Terpenuhi | 
-10 | Kesesuaian Peta Rencana SPBE | Terpenuhi / Belum Terpenuhi | 
-11 | Audit TIK | Terpenuhi / Belum Terpenuhi | 
-12 | Keamanan Aplikasi | Terpenuhi / Belum Terpenuhi | 
+2 | Penyimpanan Kode Sumber dan Dokumentasi | Terpenuhi / Belum Terpenuhi |
+3 | Akses Aplikasi Berbasis Web/Mobile | Terpenuhi / Belum Terpenuhi |
+4 | Penggunaan Kode Sumber Terbuka | Terpenuhi / Belum Terpenuhi |
+5 | Fitur Interoperabilitas | Terpenuhi / Belum Terpenuhi |
+6 | Pemanfaatan Komputasi Awan | Terpenuhi / Belum Terpenuhi |
+7 | Ketentuan Lisensi | Terpenuhi / Belum Terpenuhi |
+8 | Pencatatan Sebagai Aset | Terpenuhi / Belum Terpenuhi |
+9 | Kesesuaian Arsitektur SPBE | Terpenuhi / Belum Terpenuhi |
+10 | Kesesuaian Peta Rencana SPBE | Terpenuhi / Belum Terpenuhi |
+11 | Audit TIK | Terpenuhi / Belum Terpenuhi |
+12 | Keamanan Aplikasi | Terpenuhi / Belum Terpenuhi |
 
 Pemanfaatan Infrastruktur SPBE
 [Jelaskan infrastruktur yang digunakan untuk menjalankan aplikasi, termasuk lokasi/lingkungan hosting, server, jaringan, pusat data, cloud, sistem operasi, kapasitas, dan komponen pendukung lainnya.]
@@ -249,7 +249,7 @@ Rencana Aksi
 
 [TABEL]
 Rencana Aksi | Waktu | PIC | Output
-[uraikan kegiatan yang akan dilakukan] |  |  | 
+[uraikan kegiatan yang akan dilakukan] |  |  |
 
 Persyaratan Keamanan Informasi
 [Uraikan persyaratan dan mekanisme keamanan informasi yang akan diterapkan pada aplikasi, meliputi pengendalian akses, autentikasi dan otorisasi, perlindungan data, keamanan komunikasi, pencatatan aktivitas, pencadangan, pengelolaan kerentanan, serta pengamanan aplikasi dan infrastruktur sesuai kebutuhan dan ketentuan yang berlaku.]
@@ -260,7 +260,7 @@ Sumber Daya Manusia
 
 [TABEL]
 Kebutuhan/Peran | Jumlah | Kompetensi | Tanggung Jawab
- |  |  | 
+ |  |  |
 
 Anggaran
 [Uraikan kebutuhan dan sumber anggaran untuk pembangunan atau pengembangan aplikasi, termasuk biaya pengembangan, infrastruktur, lisensi, keamanan, pengujian, pelatihan, pemeliharaan, dan kebutuhan lainnya apabila ada.]
@@ -528,4 +528,3 @@ Saran dan Tindak Lanjut
 Dokumen ini perlu diperbarui apabila terdapat perubahan terhadap kebutuhan bisnis, proses layanan, teknologi, infrastruktur, regulasi, maupun kondisi aplikasi.
 Hasil pemeliharaan dan evaluasi agar digunakan sebagai dasar untuk melakukan perbaikan dan pengembangan aplikasi secara berkelanjutan. Setiap perubahan yang dilakukan terhadap aplikasi juga perlu diperbarui pada dokumentasi terkait agar informasi mengenai aplikasi tetap akurat dan dapat dipertanggungjawabkan.
 Hal-hal yang belum tercantum dalam dokumen ini dapat disesuaikan dengan karakteristik, kebutuhan, dan kondisi masing-masing aplikasi sepanjang tetap memperhatikan ketentuan penyelenggaraan SPBE yang berlaku.
-
