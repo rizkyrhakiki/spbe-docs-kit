@@ -7,14 +7,14 @@
 - [x] Scaffold, validator bundle, installer, dan packaging.
 - [x] Contoh sintetis dan pengujian lokal.
 - [x] Workflow CI dan template kontribusi.
-- [ ] Eksekusi CI pada repository GitHub yang sudah diunggah.
+- [x] Eksekusi CI pada repository GitHub.
 - [ ] Pilot dokumentasi proyek lengkap dengan review pemilik proses bisnis.
 
 ## Pekerjaan awal yang dapat menjadi issue
 
 ### P0-01: Pilot proyek sintetis lengkap
 
-Hasil: bundle dari sample-project yang direview mentor, daftar pertanyaan, diagram yang dirender, dan catatan batas cakupan. Tidak ada penerimaan resmi UAT yang direka.
+Siapkan bundle dari sample-project, daftar pertanyaan, diagram hasil render, dan catatan cakupan untuk ditinjau maintainer. Catat status UAT sesuai bukti yang tersedia.
 
 Selesai ketika setiap bagian template mempunyai isi atau status yang dapat dijelaskan, serta sumbernya dapat ditemukan kembali.
 
@@ -26,7 +26,7 @@ Selesai ketika fixture kehilangan satu subbagian ditolak dengan pesan yang jelas
 
 ### P0-03: Pilihan lisensi dan pengelola repository
 
-Keputusan maintainer: lisensi distribusi, visibilitas repo, mentor reviewer, dan aturan branch. Setelah identitas tim tersedia, tambahkan CODEOWNERS jika diperlukan.
+Maintainer menetapkan lisensi distribusi, reviewer, dan aturan branch. Tambahkan CODEOWNERS jika diperlukan.
 
 ## Integrasi berikutnya
 

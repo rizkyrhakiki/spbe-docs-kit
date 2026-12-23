@@ -28,7 +28,7 @@ Python 3.10 adalah versi minimum yang didukung. Tes tidak boleh bergantung pada 
 4. Jika mengubah instruksi skill, lakukan evaluasi dengan proyek sintetis dan catat bagaimana agen merespons bukti yang kurang.
 5. Perbarui referensi dan contoh yang terdampak.
 6. Jalankan pemeriksaan lokal lalu buat pull request. Sertakan hasil tes dan contoh keluaran yang aman dibagikan.
-7. Mentor/maintainer meninjau perubahan sebelum merge.
+7. Maintainer meninjau perubahan sebelum merge.
 
 Perubahan prosa tidak membutuhkan tes yang sekadar mencocokkan kalimat. Perubahan validator, installer, scaffold, atau packaging memerlukan tes perilaku yang relevan.
 

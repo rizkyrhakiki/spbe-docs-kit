@@ -22,4 +22,4 @@ Berkas/komponen yang dikerjakan dan keluaran yang diharapkan.
 
 ## Cara verifikasi
 
-Cantumkan perintah, fixture, dan bukti yang akan direview mentor.
+Cantumkan perintah, fixture, dan bukti yang dapat diperiksa saat review.

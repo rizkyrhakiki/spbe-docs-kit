@@ -16,13 +16,13 @@ Perintah di atas merupakan panduan; penyusunan paket ini tidak membuat remote at
 ## Setelah upload
 
 - Periksa workflow CI pada tab Actions.
-- Undang tim magang dengan akses yang dibutuhkan.
-- Tetapkan mentor/maintainer untuk review.
+- Berikan akses repository kepada kontributor yang membutuhkannya.
+- Tetapkan maintainer untuk meninjau pull request.
 - Atur proteksi branch main dan required status check dari job `check` setelah workflow pertama tersedia.
 - Buat issue dari roadmap dengan acceptance criteria.
 - Tetapkan lisensi distribusi bila repository akan dibagikan untuk penggunaan ulang.
 
-Template issue dan pull request telah tersedia dalam `.github/`. File CODEOWNERS dapat ditambahkan setelah akun mentor ditetapkan.
+Template issue dan pull request tersedia dalam `.github/`. Tambahkan CODEOWNERS jika pengelola ingin menetapkan reviewer per bagian repository.
 
 ## Paket skill
 

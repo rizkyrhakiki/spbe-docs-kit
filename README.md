@@ -1,95 +1,49 @@
 # SPBE Docs Kit
 
-Skill AI untuk menyusun dokumentasi pembangunan dan pengembangan aplikasi SPBE dari codebase, bukti aplikasi, dan konfirmasi pengguna.
+Skill Codex untuk menyusun dokumentasi SPBE 12 bab dari kode dan bukti proyek, termasuk tujuh tahap SDLC, ERD, UML, screenshot, dan skenario UAT.
 
-Repository: [rizkyrhakiki/spbe-docs-kit](https://github.com/rizkyrhakiki/spbe-docs-kit). Nama skill yang dipanggil: `$generate-spbe-docs`. Versi awal: **0.1.0**.
+## Instalasi
 
-## Yang tersedia
-
-- Alur pemeriksaan modul, role, route, handler, schema, API, dan konfigurasi proyek.
-- Template 12 bab, termasuk tujuh tahap SDLC dari analisis kebutuhan sampai evaluasi.
-- Panduan ERD, UML, arsitektur, diagram proses, dan screenshot aplikasi.
-- Skenario UAT dengan pemisahan hasil teknis dan penerimaan resmi.
-- Register sumber, pemetaan bukti, dan pertanyaan untuk informasi yang belum tersedia.
-- Penyuntingan dengan humanizer dan prinsip anti-slop, dengan fallback bila skill pendamping tidak terpasang.
-- Pembuat kerangka bundle, validator konsistensi, installer lokal, pengujian otomatis, dan workflow GitHub Actions.
-
-Paket ini berisi instruksi untuk agen serta alat bantu Python. Pembacaan proyek, render diagram, interaksi browser, dan ekspor dokumen dilakukan oleh agen dengan alat yang tersedia di lingkungannya. Belum tersedia satu perintah yang menjalankan seluruh proses tanpa agen.
-
-## Dasar format
-
-Tujuh tahap SDLC dipetakan ke BAB III sampai BAB IX berdasarkan Pasal 6 ayat (2) Peraturan Menteri Komunikasi dan Digital Nomor 6 Tahun 2025. Penjelasan dan sumber resminya tersedia dalam [pemetaan regulasi](skills/generate-spbe-docs/references/regulatory-map.md).
-
-Template bawaan sudah tersedia lokal. Tidak diperlukan akses ke Obsidian atau dokumen Google Docs pribadi. Identitas instansi, pejabat, anggaran, jadwal, dan hasil pengujian harus berasal dari bukti proyek.
-
-## Mulai untuk pengembang
-
-Persyaratan: Python **3.10 atau lebih baru** dan Git. Validator dan scaffold menggunakan standard library Python. Pemeriksa repository memakai PyYAML sebagai dependency pengembangan.
+Siapkan Codex, Git, dan Python 3.10 atau lebih baru. Jalankan sekali untuk memasang skill bagi semua proyek yang kamu buka di Codex.
 
 ```sh
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements-dev.txt
-make check
+git clone https://github.com/rizkyrhakiki/spbe-docs-kit.git
+cd spbe-docs-kit
+python3 scripts/install_skill.py --copy --dest "$HOME/.agents/skills"
 ```
 
-Di Windows, aktifkan virtual environment melalui `.venv\Scripts\Activate.ps1`. Perintah Python yang setara dengan Make tersedia dalam [CONTRIBUTING.md](CONTRIBUTING.md).
+Di Windows PowerShell, gunakan `python` atau `py -3` sebagai pengganti `python3`. Jika skill belum muncul setelah instalasi, mulai ulang Codex. Lihat [lokasi skill yang dibaca Codex](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills).
 
-## Pasang skill
+## Cara pakai per proyek
 
-Dari folder repository:
+1. Buka **folder proyek aplikasi yang ingin didokumentasikan** di aplikasi Codex atau IDE. Jika memakai Codex CLI, pindah ke folder proyek terlebih dahulu.
+
+   ```sh
+   cd "/path/ke/proyek-aplikasi"
+   codex
+   ```
+
+2. Di sesi Codex pada folder tersebut, kirim prompt ini.
+
+   > Gunakan $generate-spbe-docs untuk membaca proyek ini dan menyusun dokumentasi SPBE 12 bab. Buat ERD dan UML dari kode, ambil screenshot jika aplikasi bisa dijalankan, susun skenario UAT, dan tanyakan informasi yang belum tersedia.
+
+3. Jawab pertanyaan proyek yang muncul dan tinjau drafnya. Secara default, dokumen Markdown dan lampirannya disimpan di `docs/spbe/<nama-proyek>/` dalam proyek aplikasi. Jika ingin lokasi atau format lain, sebutkan di prompt.
+
+Folder `spbe-docs-kit` digunakan saat instalasi. Untuk mendokumentasikan aplikasi lain, buka folder aplikasi itu di Codex dan panggil skill yang sama.
+
+### Instalasi hanya untuk satu proyek
+
+Jika skill perlu tersedia hanya di satu repo, jalankan perintah berikut dari folder `spbe-docs-kit`, lalu buka repo aplikasi tersebut di Codex.
 
 ```sh
-python3 scripts/install_skill.py
+python3 scripts/install_skill.py --copy --dest "/path/ke/proyek-aplikasi/.agents/skills"
 ```
 
-Installer membuat symlink ke skill di `$CODEX_HOME/skills`, atau `~/.codex/skills` bila variabel tersebut tidak ditetapkan. Repository harus tetap tersedia selama symlink digunakan. Untuk salinan mandiri atau lokasi lain:
+Pilih salah satu cara instalasi. Installer menjaga salinan yang sudah ada di tujuan.
 
-```sh
-python3 scripts/install_skill.py --copy --dest ./local-skills
-```
+## Referensi dan pengembangan
 
-Installer menolak menimpa skill yang sudah ada. Jika sebelumnya terpasang versi dari Obsidian, pilih satu instalasi aktif dan pindahkan versi lama melalui keputusan maintainer. Instalasi ulang terhadap symlink yang sudah menunjuk sumber yang sama aman dilakukan.
-
-Panggil skill dari sesi agen:
-
-> Gunakan $generate-spbe-docs untuk membaca proyek ini dan membuat dokumentasi SPBE 12 bab. Buat diagram, ambil screenshot bila aplikasinya dapat dijalankan, susun UAT, dan tanyakan informasi yang belum tersedia.
-
-## Coba alat bantu tanpa layanan eksternal
-
-```sh
-python3 skills/generate-spbe-docs/scripts/scaffold_bundle.py --name "Aplikasi Demo" --output outputs/demo
-python3 skills/generate-spbe-docs/scripts/validate_bundle.py outputs/demo --quiet
-```
-
-Scaffold membuat draf kosong berstatus belum diketahui; agen tetap harus membaca proyek dan mengisinya. Mode `--final` menolak gap terbuka sesuai aturan validator. Kelulusan validator adalah pemeriksaan konsistensi berkas, bukan penilaian kepatuhan atau bukti bahwa aplikasi sudah lulus UAT.
-
-Contoh proyek dan bundle sintetis tersedia dalam [examples](examples/README.md).
-
-## Struktur repository
-
-```text
-skills/generate-spbe-docs/   Skill yang dapat dipasang
-  SKILL.md
-  agents/openai.yaml
-  assets/                  Template isian
-  references/              Regulasi, pemetaan bab, diagram, bukti, UAT
-  scripts/                 Scaffold dan validator bundle
-scripts/                   Pemeriksa repo, installer, pembuat ZIP skill
-tests/                     Pengujian perilaku alat bantu
-examples/                  Proyek dan bundle sintetis
-docs/                      Arsitektur, onboarding, roadmap, penyiapan GitHub
-.github/                   CI serta template issue dan pull request
-```
-
-Mulai kontribusi melalui [panduan tim magang](docs/ONBOARDING.md), [roadmap](docs/ROADMAP.md), dan [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Status pengembangan
-
-Versi ini merupakan baseline skill dan alat bantu yang dapat diuji secara lokal. Belum ada pilot end-to-end terhadap proyek produksi dalam repository ini. Renderer diagram, otomasi screenshot, dan konektor Google Docs/Word/PDF mengikuti ketersediaan lingkungan agen; integrasi khususnya tercatat dalam roadmap.
-
-CI disiapkan untuk Python 3.10 dan 3.13. Hasil CI daring baru tersedia setelah repository diunggah dan workflow berjalan. Lihat [panduan GitHub](docs/GITHUB_SETUP.md) untuk upload dan penyiapan tim.
-
-## Distribusi
-
-Lisensi distribusi belum ditetapkan oleh pemilik proyek. Jangan memberi label MIT/Apache atau menyatakan seluruh materi bebas digunakan sebelum maintainer menetapkan lisensi. Asal materi dan batas paket dijelaskan dalam [NOTICE.md](NOTICE.md).
+- [Contoh proyek dan dokumen](examples/README.md)
+- [Pemetaan tujuh tahap SDLC ke BAB III–IX](skills/generate-spbe-docs/references/regulatory-map.md)
+- [Panduan pengembangan](docs/ONBOARDING.md), [kontribusi](CONTRIBUTING.md), dan [roadmap](docs/ROADMAP.md)
+- [Asal materi dan status lisensi](NOTICE.md)
