@@ -69,8 +69,9 @@ https://plantuml.com/activity-diagram-beta
 1. Baca cara menjalankan proyek, startup script, dependensi, dan konfigurasi.
    Utamakan instance lokal/staging yang sudah tersedia. Jangan memakai seed,
    migrasi, atau akun bawaan ke produksi agar tampilan terlihat terisi.
-2. Temukan browser/screenshot tool yang tersedia. Ikuti instruksi tool tersebut;
-   gunakan API browser jika mendukung, lalu CUA bila perlu interaksi UI.
+2. Gunakan browser bawaan agen, browser terhubung, atau alat screenshot lokal
+   yang tersedia. Jika akses browser tidak tersedia, catat halaman dan peran
+   yang masih membutuhkan bukti.
 3. Buat matriks halaman dan peran dari route serta navigasi: login, beranda per
    peran, daftar/detail, formulir, laporan, pengaturan, dan integrasi relevan.
    Untuk fitur dengan tampilan identik boleh satu contoh representatif, disertai

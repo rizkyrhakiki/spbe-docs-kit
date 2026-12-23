@@ -14,6 +14,10 @@ Isi dokumen berdasarkan kode, pengamatan aplikasi, dokumen pendukung, dan jawaba
 pengguna. Tulis dalam bahasa Indonesia formal yang wajar dan spesifik terhadap
 proyek. Hasilnya harus bisa ditelusuri kembali ke sumbernya.
 
+Path template, skrip, dan referensi relatif terhadap folder yang berisi
+`SKILL.md`. Simpan keluaran di proyek aplikasi. Pilih alat baca berkas,
+eksekusi, browser, dan ekspor yang tersedia di lingkungan agen.
+
 ## Format yang digunakan
 
 Template utama tersedia dalam paket ini:
@@ -37,10 +41,10 @@ Verifikasi sumber resmi kembali saat menyusun pernyataan hukum.
   tanggal pemeriksaan, serta perubahan kerja yang memengaruhi dokumentasi.
 - Gunakan format dan lokasi keluaran yang diminta. Jika pengguna meminta
   "isi template" tanpa menentukan format, buat draf Markdown dari template
-+  paket beserta bundle bukti. Jika diberikan template native Google Docs atau
-+  diminta hasil Google Docs, gunakan salinan native melalui skill
-+  `google-drive:google-docs` bila tersedia. Untuk Obsidian, Word, atau PDF,
-+  gunakan format yang diminta; simpan bundle secara default di
+  paket beserta bundle bukti. Untuk Google Docs, gunakan salinan template
+  melalui konektor yang tersedia; `google-drive:google-docs` dapat digunakan
+  bila terpasang. Untuk Obsidian, Word, atau PDF, gunakan format yang diminta
+  sesuai alat yang tersedia. Simpan bundle secara default di
   `docs/spbe/<nama-proyek>/` kecuali lokasi lain telah ditentukan.
 - Jika template daring tidak dapat diakses, gunakan template paket untuk melanjutkan draf
   lokal dan jelaskan keterbatasan pemindahan format. Jangan mengaku telah membuat
@@ -129,8 +133,9 @@ Klaim kepatuhan membutuhkan bukti; pemeriksaan kode saja bukan hasil audit resmi
 
 ## 6. Sunting dengan humanizer dan prinsip anti-slop
 
-- Gunakan skill `humanizer` dalam embedded/file mode: sunting narasi akhir saja,
-  pertahankan makna, batas bukti, angka, tabel hasil, kode, dan sumber diagram.
+- Jika skill `humanizer` terpasang, gunakan dalam embedded/file mode. Fokuskan
+  penyuntingan pada narasi akhir dan pertahankan makna, batas bukti, angka,
+  tabel hasil, kode, dan sumber diagram.
 - Pengguna meminta anti-slop. Baca `design-taste-frontend` bila tersedia dan
   terapkan bagian yang sesuai: kecocokan dengan audiens, hierarki yang jelas,
   konsistensi, keterbacaan, dan visual yang benar-benar membawa informasi.
@@ -142,8 +147,8 @@ Klaim kepatuhan membutuhkan bukti; pemeriksaan kode saja bukan hasil audit resmi
 - Hindari kalimat promosi seperti "aman dan optimal" tanpa bukti. Jelaskan
   tindakan dan batasnya secara konkret. Hilangkan narasi generik yang diulang
   pada banyak bab; gunakan rujukan silang.
-- Jika skill pendamping tidak tersedia, terapkan prinsip di atas dan laporkan
-  keterbatasannya secara singkat tanpa menghentikan penulisan.
+- Jika skill pendamping tidak tersedia, terapkan panduan penulisan bagian ini
+  langsung pada draf.
 
 ## 7. Periksa dan serahkan
 
@@ -154,8 +159,14 @@ terpisah, lalu ditautkan melalui BAB XI. Gunakan
 UAT, serta diagram/screenshot. Pemetaan sumber terperinci boleh tetap di lampiran
 agar narasi utama terbaca wajar.
 
-Siapkan bundle bila diperlukan dengan `python3 scripts/scaffold_bundle.py --name <nama> --output <folder-bundle>` dari folder skill.
-Jalankan `python3 scripts/validate_bundle.py <folder-bundle>` dari folder skill.
+Jalankan skrip dari folder skill, dengan path absolut ke folder bundle di proyek
+aplikasi. Gunakan Python 3.10 atau lebih baru.
+
+```sh
+python3 scripts/scaffold_bundle.py --name "<nama aplikasi>" --output "<path absolut bundle>"
+python3 scripts/validate_bundle.py "<path absolut bundle>"
+```
+
 Skrip memeriksa konsistensi dasar, bukan membuktikan isi benar. Untuk penyerahan
 final gunakan `--final`; draf dengan pertanyaan terbuka tetap diberi status Draft.
 Status Final dokumen tidak otomatis berarti seluruh persyaratan terpenuhi atau
@@ -163,7 +174,8 @@ aplikasi telah lulus UAT. Periksa sumber dan temuan secara manual juga.
 
 Untuk Google Docs, gunakan salinan native dan baca ulang semua tab yang diubah,
 tabel, gambar, tautan, dan pengesahan. Ganti gambar contoh serta petunjuk isian.
-Untuk Word gunakan skill `documents:documents` bila tersedia; untuk PDF gunakan `pdf:pdf` bila tersedia.
+Untuk Word atau PDF, gunakan alat ekspor yang tersedia di lingkungan agen.
+Skill `documents:documents` dan `pdf:pdf` dapat dipakai bila terpasang.
 Jika alat format tertentu tidak tersedia, selesaikan draf lokal dan laporkan keluaran yang tertunda.
 Render dan lihat halaman saat keluaran berhalaman dibuat agar tidak ada diagram
 terpotong, tabel melewati margin, teks terlalu kecil, atau referensi rusak.
